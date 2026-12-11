@@ -1,0 +1,73 @@
+{
+  "2004": {
+    "vigencia": "Desde 01/08/2003",
+    "fonte": "https://coopercon.coop.br/pdf/cbhpm/Faturamento_Tabela%20de%20Honor%C3%A1rio%20M%C3%A9dico_CBHPM_CBHPM%203%C2%AA%20Edicao%202004.pdf#page=1",
+    "uco_centavos": 1150,
+    "tabela": "https://coopercon.coop.br/pdf/cbhpm/Faturamento_Tabela%20de%20Honor%C3%A1rio%20M%C3%A9dico_CBHPM_CBHPM%203%C2%AA%20Edicao%202004.pdf",
+    "valores_centavos": [800, 1600, 2400, 3200, 4200, 5000, 6900, 8800, 10000, 12000, 13200, 14800, 16000, 17200, 18400, 20000, 22000, 24000, 26000, 28000, 34000, 36800, 38400, 40800, 43600, 47600, 52400, 56000, 60800, 67600, 71600, 78400, 86000, 89200, 96000, 117600, 129200, 142000, 157000, 175000, 190000, 210000]
+  },
+  "2005": {
+    "vigencia": "Desde 01/08/2003",
+    "fonte": "https://www3.frg.com.br/portal/media/1557/tabela_de_portes_uco_cbhpm_4_edicao.pdf",
+    "uco_centavos": 1150,
+    "tabela": "https://drive.google.com/uc?export=download&id=1bcGroRoeSv5K7ajv8P4DLbZm0B7ZQqg2",
+    "valores_centavos": [800, 1600, 2400, 3200, 4200, 5000, 6900, 8800, 10000, 12000, 13200, 14800, 16000, 17200, 18400, 20000, 22000, 24000, 26000, 28000, 34000, 36800, 38400, 40800, 43600, 47600, 52400, 56000, 60800, 67600, 71600, 78400, 86000, 89200, 96000, 117600, 129200, 142000, 157000, 175000, 190000, 210000]
+  },
+  "2008": {
+    "vigencia": "Desde 18/10/2008",
+    "fonte": "https://drive.google.com/file/d/18safXP6OpeAbzXsp1P4yBkxz7zuG7pHo/view?usp=sharing",
+    "uco_centavos": 1150,
+    "tabela": "https://drive.google.com/uc?export=download&id=1rRO24RgkEU5TgyHTRpgrQZHpTpwrN5rf",
+    "baixar_portes": "https://drive.google.com/uc?export=download&id=18safXP6OpeAbzXsp1P4yBkxz7zuG7pHo",
+    "valores_centavos": [1000, 2000, 3000, 4000, 5400, 6400, 8800, 11200, 12800, 15300, 16800, 18900, 20400, 22000, 23400, 25500, 28000, 30500, 33100, 36600, 43300, 46800, 49000, 52000, 55500, 60500, 66600, 71500, 77500, 86000, 91000, 99800, 109500, 113500, 122000, 149500, 164500, 180500, 199600, 222500, 242000, 267000]
+  },
+  "2010": {
+    "vigencia": "Referencial de outubro de 2010",
+    "fonte": "https://coopercon.coop.br/pdf/cbhpm/Faturamento_Tabela%20de%20Honor%C3%A1rio%20M%C3%A9dico_CBHPM_Tabela%20Porte%20CBHPM%202010.pdf",
+    "uco_centavos": 1267,
+    "tabela": "https://drive.google.com/uc?export=download&id=13XDIeqn-umYgAqU1iGIAN2n8CYsAwHzy",
+    "valores_centavos": [1100, 2200, 3300, 4400, 6000, 7100, 9700, 12400, 14200, 16900, 18500, 20900, 22500, 24300, 25800, 28100, 30900, 33800, 36500, 40400, 47800, 51600, 54100, 57400, 61000, 66700, 73500, 78900, 85500, 94900, 100400, 110100, 120800, 125200, 134600, 164900, 181500, 199100, 220200, 245400, 267000, 294500]
+  },
+  "2012": {
+    "vigencia": "Desde outubro de 2012",
+    "fonte": "https://coopimimg.com.br/wp-content/uploads/2024/01/Comunicado-Oficial-CBHPM-out-2012.pdf",
+    "uco_centavos": 1433,
+    "tabela": "https://www3.frg.com.br/portal/media/1547/tabela_cbhpm_edicao_2012.pdf",
+    "valores_centavos": [1286, 2572, 3858, 5145, 6782, 8026, 10967, 14014, 16052, 19104, 20913, 23626, 25434, 27469, 29164, 31765, 34930, 38208, 41260, 45668, 54033, 58329, 61155, 64885, 68955, 75399, 83084, 89189, 96650, 107275, 113493, 124458, 136554, 141527, 152153, 186404, 205169, 225064, 248916, 277402, 301819, 332905]
+  },
+  "2014": {
+    "vigencia": "Desde outubro de 2014",
+    "fonte": "https://coopimimg.com.br/wp-content/uploads/2024/01/Comunicado-Oficial-CBHPM-out-2014.pdf",
+    "uco_centavos": 1615,
+    "tabela": "https://novoprogresso.pa.gov.br/wp-content/uploads/2019/05/tabela-procedimentos-m%C3%A9dicos-AMB-CBHPM-2014.pdf",
+    "valores_centavos": [1449, 2897, 4347, 5796, 7640, 9042, 12355, 15787, 18083, 21522, 23560, 26616, 28652, 30945, 32854, 35784, 39351, 43043, 46482, 51448, 60870, 65711, 68894, 73096, 77682, 84941, 93598, 100476, 108881, 120851, 127856, 140208, 153835, 159437, 171408, 209993, 231133, 253546, 280416, 312507, 340015, 375034]
+  },
+  "2016": {
+    "vigencia": "Desde outubro de 2016",
+    "fonte": "https://www.coopercon.coop.br/pdf/cbhpm/Faturamento_Tabela%20de%20Honor%C3%A1rio%20M%C3%A9dico_CBHPM_Porte%20CBHPM%20%282016_2017%29.pdf",
+    "uco_centavos": 1936,
+    "tabela": "https://www.mercedes.pr.gov.br/arquivos/licitacoes/152059524795799038.pdf",
+    "valores_centavos": [1738, 3475, 5214, 6953, 9165, 10846, 14820, 18937, 21692, 25816, 28261, 31927, 34370, 37121, 39411, 42925, 47204, 51633, 55758, 61715, 73018, 78824, 82643, 87683, 93184, 101891, 112276, 120527, 130609, 144967, 153370, 168188, 184534, 191254, 205614, 251899, 277257, 304143, 336375, 374870, 407867, 449875]
+  },
+  "2018": {
+    "vigencia": "Desde outubro de 2018",
+    "fonte": "https://cbr.org.br/wp-content/uploads/2018/12/COMUNICADO-CBHPM-2018_2019.pdf",
+    "uco_centavos": 2047,
+    "tabela": "https://drive.google.com/uc?export=download&id=1z3eTkQsyZg0XschF_CvmhDeKCsf0TfSl",
+    "valores_centavos": [1984, 3968, 5953, 7938, 10464, 14381, 20237, 26210, 31038, 37021, 41583, 47179, 51741, 56561, 60995, 66461, 72573, 78815, 84797, 92329, 104381, 111784, 117510, 124267, 131412, 141269, 152545, 162015, 173034, 187668, 197266, 212289, 228602, 236780, 251415, 293037, 316969, 342192, 371935, 406972, 437361, 475367]
+  },
+  "2020": {
+    "vigencia": "Desde outubro de 2020",
+    "fonte": "https://amb.org.br/wp-content/uploads/2023/07/AMB-Congresso-Associativismo.pdf#page=135",
+    "uco_centavos": 2189,
+    "tabela": "https://medgerency.com.br/plataforma/downloads/tabelas/cbhpm_2020.pdf",
+    "valores_centavos": [2437, 6732, 9643, 14290, 22490, 30661, 43928, 57195, 70462, 83729, 96996, 110263, 123529, 136796, 150063, 163330, 176597, 189864, 203131, 216398, 229665, 242932, 256198, 269465, 282732, 295999, 309266, 322533, 335800, 349067, 362334, 375600, 388867, 402134, 415401, 428668, 441935, 455202, 468469, 481736, 495003, 508269]
+  },
+  "2022": {
+    "vigencia": "Outubro de 2022 a setembro de 2023",
+    "fonte": "https://abcdi.org.br/wp-content/uploads/2023/03/COMUNICADO-CBHPM-2022_2023.pdf#page=2",
+    "uco_centavos": 2598,
+    "tabela": "https://drive.google.com/uc?export=download&id=19W_1VAWkktj0Jqv9zcNiDUtxErTnpDYF",
+    "valores_centavos": [2331, 4663, 6996, 9329, 12298, 14553, 19885, 25415, 29104, 34638, 37917, 42838, 46116, 49804, 52879, 57594, 63333, 69277, 74810, 82803, 97969, 105758, 110883, 117647, 125025, 136708, 150644, 161712, 175240, 194506, 205778, 225660, 247591, 256609, 275875, 337977, 372001, 408073, 451320, 502970, 547242, 603545]
+  }
+}

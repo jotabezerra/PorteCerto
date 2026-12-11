@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PorteCerto · Consulta CBHPM</title>
+  <meta name="description" content="PorteCerto reúne a consulta de procedimentos, portes, auxiliares e valores de referência da CBHPM por edição.">
+  <meta property="og:title" content="PorteCerto · Consulta CBHPM">
+  <meta property="og:description" content="Explore uma demonstração interativa de consulta e valoração de procedimentos por edição da CBHPM.">
+  <link rel="icon" href="data:,">
+  <script>
+    try {
+      const tema = localStorage.getItem('cbhpm-tema');
+      if (tema === 'claro' || tema === 'escuro') document.documentElement.dataset.tema = tema;
+    } catch { /* O tema do sistema serve como padrão quando o armazenamento está indisponível. */ }
+  </script>
+  <link rel="stylesheet" href="estilo.css">
+  <script src="consulta.js" defer></script>
+</head>
+<body>
+  <header class="topo">
+    <div class="largura barra">
+      <a class="marca" href="#consulta"><strong>PorteCerto</strong><span>Consulta CBHPM</span></a>
+      <div class="acoes-topo">
+        <button id="alternar-tema" class="botao secundario tema-botao" type="button" aria-label="Modo escuro" aria-pressed="false"><span class="icone-tema" aria-hidden="true"></span></button>
+        <button id="abrir-importacao" class="botao secundario" type="button" aria-label="Importar CSV" title="Importar CSV"><span class="icone-upload" aria-hidden="true"></span><span class="importacao-texto">Importar CSV</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="largura">
+    <p class="aviso aviso-demo">Demonstração com procedimentos fictícios. <button id="exemplo-demo" type="button">Testar um código de exemplo</button></p>
+    <div class="introducao">
+      <h1>Catálogo de procedimentos</h1>
+      <dl class="indicadores">
+        <div><dt>edições disponíveis</dt><dd id="total-edicoes">—</dd></div>
+        <div><dt>registros no catálogo</dt><dd id="total-registros">—</dd></div>
+      </dl>
+    </div>
+
+    <nav class="abas" aria-label="Seções do catálogo">
+      <a href="#consulta" data-aba="consulta" aria-current="page">Consulta</a>
+      <a href="#portes" data-aba="portes">Valores dos portes</a>
+      <a href="#downloads" data-aba="downloads">Downloads</a>
+    </nav>
+
+    <section id="painel-consulta" aria-label="Consulta de procedimentos">
+    <form id="filtros" class="filtros">
+      <div class="campo edicao"><label for="ano">Edição</label><select id="ano" required></select></div>
+      <div class="campo pesquisa"><label for="codigo">Código do procedimento</label><div class="entrada-busca"><span class="icone-busca" aria-hidden="true"></span><input id="codigo" placeholder="Ex.: 3.10.02.39-0" autocomplete="off" spellcheck="false" maxlength="20"></div></div>
+      <button class="botao principal" type="submit">Buscar</button>
+      <button id="ver-todos" class="botao secundario" type="button">Ver todos</button>
+    </form>
+    <p id="aviso" class="aviso" role="status" hidden></p>
+
+    <div class="grade">
+      <section class="painel lista" aria-labelledby="titulo-lista">
+        <header class="cabecalho-painel">
+          <h2 id="titulo-lista">Procedimentos</h2>
+          <span id="contagem" class="contagem" role="status"></span>
+        </header>
+        <div class="rolagem">
+          <table>
+            <thead><tr><th scope="col">Código</th><th scope="col">Procedimento</th><th scope="col">Porte</th><th scope="col">UCO</th><th scope="col" class="coluna-auxiliares">Auxiliares</th><th scope="col" class="coluna-anestesia">Anestesiologista</th><th scope="col" class="coluna-valor">Valor do porte</th></tr></thead>
+            <tbody id="resultados"></tbody>
+          </table>
+        </div>
+        <p id="estado" class="vazio" role="status">Carregando o catálogo…</p>
+        <footer class="paginacao" id="paginacao" hidden>
+          <span id="faixa"></span>
+          <div class="botoes-pagina"><button class="botao secundario" type="button" id="anterior" aria-label="Página anterior">←</button><button class="botao secundario" type="button" id="proxima" aria-label="Próxima página">→</button></div>
+        </footer>
+      </section>
+
+      <aside class="painel detalhe" aria-labelledby="titulo-detalhe">
+        <header class="cabecalho-painel"><h2 id="titulo-detalhe">Detalhes do procedimento</h2></header>
+        <div class="corpo-detalhe" id="detalhe" aria-live="polite"></div>
+        <div class="fonte" id="fonte-portes" hidden><span>Referência de valoração</span><p id="periodo-portes"></p><a id="abrir-portes" href="#portes">Ver tabela de portes</a></div>
+        <div class="fonte"><span>Fonte da edição</span><p id="fonte">—</p></div>
+      </aside>
+    </div>
+    </section>
+
+    <section id="painel-portes" class="grade grade-portes" aria-labelledby="titulo-portes" hidden>
+      <div class="painel tabela-valoracao">
+        <header class="cabecalho-painel cabecalho-secao">
+          <div><h2 id="titulo-portes">Valores dos portes</h2><p>Valores de referência em reais para cada subporte.</p></div>
+          <div class="campo edicao"><label for="ano-portes">Edição</label><select id="ano-portes"></select></div>
+        </header>
+        <div class="rolagem"><table class="tabela-portes" id="tabela-portes" hidden>
+          <thead><tr><th scope="col">Porte</th><th scope="col">Subporte A</th><th scope="col">Subporte B</th><th scope="col">Subporte C</th></tr></thead>
+          <tbody id="lista-portes"></tbody>
+        </table></div>
+        <p id="estado-portes" class="vazio" role="status">Carregando os valores…</p>
+      </div>
+      <aside id="resumo-portes" class="painel resumo-portes" hidden>
+        <h3>Valor de 1 UCO</h3><p id="valor-uco" class="valor-uco"></p>
+        <dl><dt>Vigência do referencial</dt><dd id="vigencia-portes"></dd></dl>
+        <a id="link-portes" class="botao secundario" target="_blank" rel="noopener">Ver comunicado <span aria-hidden="true">↗</span></a>
+        <section class="referencia-anestesia" aria-labelledby="titulo-portes-anestesicos">
+          <h3 id="titulo-portes-anestesicos">Portes anestésicos</h3>
+          <table class="tabela-portes-anestesicos">
+            <thead><tr><th scope="col">Código</th><th scope="col">Equivalente</th><th scope="col">Valor</th></tr></thead>
+            <tbody id="lista-portes-anestesicos"></tbody>
+          </table>
+        </section>
+      </aside>
+    </section>
+
+    <section id="painel-downloads" class="painel downloads" aria-labelledby="titulo-downloads" hidden>
+      <header class="cabecalho-painel cabecalho-secao"><div><h2 id="titulo-downloads">Downloads por edição</h2><p>PDFs da CBHPM e dos comunicados de valoração.</p></div></header>
+      <table class="tabela-downloads">
+        <thead><tr><th scope="col">Edição</th><th scope="col">Procedimentos</th><th scope="col">Valores dos portes</th></tr></thead>
+        <tbody id="lista-downloads"></tbody>
+      </table>
+      <p id="estado-downloads" class="vazio" role="status">Carregando os documentos…</p>
+    </section>
+  </main>
+
+  <dialog id="importacao" aria-labelledby="titulo-importacao">
+    <form id="form-importacao" class="form-importacao">
+      <div><h2 id="titulo-importacao">Importar edição</h2><p>Selecione um CSV com as colunas <code>codigo</code> e <code>descricao</code>.</p></div>
+      <div class="campo"><label for="ano-importacao">Ano da edição</label><input type="number" id="ano-importacao" min="1900" max="9999" placeholder="Ex.: 2026" required></div>
+      <div class="campo"><label for="arquivo">Arquivo CSV</label><input type="file" id="arquivo" accept=".csv,text/csv" required></div>
+      <p id="erro-importacao" class="aviso erro" role="alert" hidden></p>
+      <div class="botoes-dialogo"><button class="botao secundario" type="button" id="cancelar">Cancelar</button><button class="botao principal" type="submit" id="enviar">Importar edição</button></div>
+    </form>
+  </dialog>
+
+</body>
+</html>
