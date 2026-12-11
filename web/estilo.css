@@ -59,10 +59,10 @@ main { padding-bottom: 36px; }
 .marca { display: inline-flex; align-items: baseline; gap: .34em; font-size: 1rem; font-weight: 540; }
 .marca strong { color: #efd3b6; font-weight: 750; }
 .marca span { margin-left: 4px; font-size: .79rem; }
-.aviso-demo { display: none; }
-[data-modo="demonstracao"] .aviso-demo { display: block; margin-top: 16px; }
-[data-modo="demonstracao"] #abrir-importacao { display: none; }
-.aviso-demo button { color: var(--acento); background: transparent; padding: 0; border: 0; text-decoration: underline; text-underline-offset: 3px; font-weight: 650; }
+.aviso-catalogo { display: none; }
+[data-modo="estatico"] .aviso-catalogo { display: block; margin-top: 16px; }
+[data-modo="estatico"] #abrir-importacao { display: none; }
+.aviso-catalogo button { color: var(--acento); background: transparent; padding: 0; border: 0; text-decoration: underline; text-underline-offset: 3px; font-weight: 650; }
 
 .introducao { display: flex; align-items: baseline; justify-content: space-between; gap: 10px 24px; flex-wrap: wrap; margin: 29px 0 18px; }
 h1 { font: 400 clamp(1.8rem, 3.6vw, 2.3rem)/1.16 Georgia, serif; letter-spacing: -.033em; }

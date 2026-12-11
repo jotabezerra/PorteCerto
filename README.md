@@ -1,6 +1,6 @@
 # PorteCerto
 
-O PorteCerto é um catálogo para consultar procedimentos da CBHPM e conferir os componentes do valor de referência por edição. A [demonstração no GitHub Pages](https://jotabezerra.github.io/PorteCerto/) usa procedimentos fictícios. As abas de valores e downloads mostram os referenciais e as fontes por edição.
+O PorteCerto é um catálogo para consultar procedimentos da CBHPM e conferir os componentes do valor de referência por edição. A [versão no GitHub Pages](https://jotabezerra.github.io/PorteCerto/) reúne 44.225 registros de dez edições. As abas de valores e downloads mostram os referenciais e as fontes por edição.
 
 ## Versão local
 
@@ -10,7 +10,7 @@ A interface de desktop também está disponível pelo comando `python app.py`.
 
 Na tela web, o botão de tema no cabeçalho alterna entre claro e escuro. A preferência fica salva no navegador. Na primeira visita, o tema acompanha a configuração do sistema.
 
-O banco `cbhpm.sqlite3` acompanha o projeto. Os detalhes mostram a página do PDF, contada desde a primeira página do arquivo. Em 2010, **Valor da fonte da edição** exibe o total de honorários com filme da tabela adotada pela Conab Matriz no Edital 001/2019, quando disponível.
+O aplicativo guarda as edições importadas no banco local `cbhpm.sqlite3`. Os detalhes mostram a página do PDF, contada desde a primeira página do arquivo. Em 2010, **Valor da fonte da edição** exibe o total de honorários com filme da tabela adotada pela Conab Matriz no Edital 001/2019, quando disponível.
 
 Na tela web, a aba **Valores dos portes** mostra os 42 valores e o preço unitário da UCO para a edição selecionada. Na aba **Consulta**, os detalhes mostram o valor do porte e, quando consta a quantidade de UCO, o custo operacional e a soma dos dois. Para 2022, o aplicativo usa a coluna Original do comunicado de outubro de 2022 a setembro de 2023. O valor do convênio depende das regras contratuais.
 
@@ -47,6 +47,10 @@ Para reconstruir o catálogo a partir de um dos PDFs exatos da lista em um banco
 
 Para reconstruir 2010 com a coluna anestésica, use `python importar_pdf.py 2010 "C:\caminho\conab-2010.pdf" --classificacao-2010 "C:\caminho\cbhpm-2010.pdf"`. Se a tabela da Conab já estiver no banco, omita o primeiro PDF para preencher a coluna anestésica pelo código do procedimento. [Livro da CBHPM 2010 usado no cruzamento](https://drive.google.com/file/d/13XDIeqn-umYgAqU1iGIAN2n8CYsAwHzy/view)
 
-## Demonstração estática
+## Versão estática
 
-Rode `python gerar_pages.py` para gerar a demonstração em `dist/`. Para visualizar, rode `python -m http.server 8001 --directory dist` e abra [a demonstração local](http://localhost:8001). O GitHub Actions publica essa pasta no GitHub Pages. Os PDFs e a base SQLite local ficam fora do repositório público.
+Rode `python gerar_pages.py` para gerar o site em `dist/`. Para visualizar, rode `python -m http.server 8001 --directory dist` e abra [a prévia local](http://localhost:8001). O GitHub Actions publica essa pasta no GitHub Pages.
+
+Os dados numéricos vêm das edições da CBHPM listadas acima. O site usa o nome correspondente ao código na Tabela 22 da TUSS, que pode diferir do texto da edição. Quando não há correspondência, a consulta mostra o código e os dados da edição, além da página do PDF quando disponível. [Dados Abertos da ANS](https://dadosabertos.ans.gov.br/FTP/PDA/terminologia_unificada_saude_suplementar_TUSS-049/)
+
+Para atualizar o catálogo público a partir do banco local, rode `python exportar_catalogo_pages.py cbhpm.sqlite3 pda-049-tuss.zip`. O arquivo gerado `catalogo_pages.json.gz` é a entrada do build. Os PDFs e a base SQLite ficam na versão local.

@@ -1,4 +1,4 @@
-name: Publicar demonstração do PorteCerto
+name: Publicar o PorteCerto
 
 on:
   push:

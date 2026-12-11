@@ -9,7 +9,8 @@ const estado = porId('estado');
 const dialogo = porId('importacao');
 const inteiro = new Intl.NumberFormat('pt-BR');
 const reais = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
-const demonstracao = document.documentElement.dataset.modo === 'demonstracao';
+const modoEstatico = document.documentElement.dataset.modo === 'estatico';
+const catalogos = new Map();
 let edicoes = [];
 let pagina = 1;
 let codigoAtivo = '';
@@ -58,26 +59,33 @@ function elemento(tag, texto, classe) {
 }
 
 async function api(url, opcoes) {
-  if (demonstracao) return consultarDemonstracao(url, opcoes);
+  if (modoEstatico) return consultarCatalogoEstatico(url, opcoes);
   const resposta = await fetch(url, opcoes);
   const dados = await resposta.json();
   if (!resposta.ok) throw new Error(dados.erro || 'Falha ao acessar o catálogo.');
   return dados;
 }
 
-async function consultarDemonstracao(url, opcoes) {
+async function consultarCatalogoEstatico(url, opcoes) {
   const { pathname, searchParams } = new URL(url, location.href);
   const ano = searchParams.get('ano');
   const nome = pathname === '/api/edicoes' ? 'edicoes' : ano;
   if (nome !== 'edicoes' && !/^\d{4}$/.test(nome ?? '')) throw new Error('Edição não encontrada.');
-  const resposta = await fetch(`dados/${nome}.json`, opcoes);
-  if (!resposta.ok) throw new Error('Não foi possível carregar a demonstração.');
-  const dados = await resposta.json();
+  if (!catalogos.has(nome)) {
+    const resposta = await fetch(`catalogo/${nome}.json`, opcoes);
+    if (!resposta.ok) throw new Error('Não foi possível carregar o catálogo.');
+    catalogos.set(nome, await resposta.json());
+  }
+  const dados = catalogos.get(nome);
   if (pathname === '/api/edicoes') return dados;
   if (pathname === '/api/portes') return dados.referencia;
 
   const codigo = (searchParams.get('codigo') ?? '').trim();
-  if (!codigo) return dados;
+  if (!codigo) {
+    const numeroPagina = Math.max(1, Number(searchParams.get('pagina')) || 1);
+    const inicio = (numeroPagina - 1) * dados.por_pagina;
+    return { ...dados, resultados: dados.resultados.slice(inicio, inicio + dados.por_pagina) };
+  }
   if (!/^(?:\d{8}|\d\.\d{2}\.\d{2}\.\d{2}-\d)$/.test(codigo)) {
     throw new Error('Informe um código com oito dígitos, com ou sem pontuação.');
   }
@@ -185,7 +193,7 @@ function mostrarDetalhe(item, linha) {
   }
   detalhe.replaceChildren(
     elemento('p', item.codigo_formatado, 'codigo-detalhe'),
-    elemento('h3', item.descricao, 'nome-detalhe'), listaDados,
+    elemento('h3', item.descricao ?? 'Descrição indisponível na TUSS', 'nome-detalhe'), listaDados,
   );
   if (item.porte_centavos != null && item.custo_centavos != null) {
     const subtotal = elemento('p', '', 'subtotal');
@@ -202,7 +210,7 @@ function mostrarResultados({ resultados, total, por_pagina: porPagina, referenci
   for (const item of resultados) {
     const linha = document.createElement('tr');
     const celulaCodigo = document.createElement('td');
-    const celulaProcedimento = elemento('td', item.descricao);
+    const celulaProcedimento = elemento('td', item.descricao ?? 'Descrição indisponível na TUSS');
     const botao = elemento('button', item.codigo_formatado, 'codigo-link');
     botao.type = 'button';
     botao.setAttribute('aria-label', `Detalhes de ${item.codigo_formatado}`);
@@ -341,9 +349,9 @@ porId('ver-todos').addEventListener('click', () => {
 });
 porId('anterior').addEventListener('click', () => { pagina -= 1; buscar(); });
 porId('proxima').addEventListener('click', () => { pagina += 1; buscar(); });
-porId('exemplo-demo').addEventListener('click', () => {
+porId('exemplo-codigo').addEventListener('click', () => {
   location.hash = 'consulta';
-  codigo.value = codigoAtivo = '9.00.01.00-1';
+  codigo.value = codigoAtivo = '3.10.02.39-0';
   pagina = 1;
   buscar();
 });

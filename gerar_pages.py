@@ -1,49 +1,53 @@
+import gzip
 import json
 from pathlib import Path
 from shutil import copyfile
 
 from catalogo import formatar_codigo
-from portes import REFERENCIAS, documentos_da_edicao, referencia_da_edicao, valorar_procedimento
+from exportar_catalogo_pages import ARQUIVO_PUBLICO
+from portes import documentos_da_edicao, referencia_da_edicao, valorar_procedimento
 
 
 RAIZ = Path(__file__).resolve().parent
-EXEMPLOS = (
-    ('90001001', 'Cirurgia de exemplo', '12B', '8.000', '2', '7'),
-    ('90001002', 'Procedimento ambulatorial de exemplo', '3A', '1.500', '1', '2'),
-    ('90001003', 'Consulta de exemplo', '2B', None, '-', '0'),
-)
 
 
 def salvar_json(caminho, dados):
-    caminho.write_text(json.dumps(dados, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    caminho.write_text(json.dumps(dados, ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8')
 
 
 def gerar():
     saida = RAIZ / 'dist'
-    pasta_dados = saida / 'dados'
+    pasta_dados = saida / 'catalogo'
     pasta_dados.mkdir(parents=True, exist_ok=True)
     html = (RAIZ / 'web' / 'index.html').read_text(encoding='utf-8')
     (saida / 'index.html').write_text(
-        html.replace('<html lang="pt-BR">', '<html lang="pt-BR" data-modo="demonstracao">'),
+        html.replace('<html lang="pt-BR">', '<html lang="pt-BR" data-modo="estatico">')
+        .replace('src="consulta.js"', 'src="consulta.js?v=2"')
+        .replace('href="estilo.css"', 'href="estilo.css?v=2"'),
         encoding='utf-8',
     )
     for arquivo in ('estilo.css', 'consulta.js'):
         copyfile(RAIZ / 'web' / arquivo, saida / arquivo)
     (saida / '.nojekyll').touch()
 
+    with gzip.open(ARQUIVO_PUBLICO, 'rt', encoding='utf-8') as arquivo:
+        catalogo = json.load(arquivo)
+
     edicoes = []
-    for ano in sorted(map(int, REFERENCIAS), reverse=True):
+    for ano_texto, edicao in sorted(catalogo['edicoes'].items(), reverse=True):
+        ano = int(ano_texto)
         referencia = referencia_da_edicao(ano)
         resultados = []
-        for codigo, descricao, porte, uco, auxiliares, anestesia in EXEMPLOS:
+        for codigo, porte, uco, auxiliares, anestesia, valor, pagina in edicao['procedimentos']:
             procedimento = {
                 'ano': ano, 'codigo': codigo, 'codigo_formatado': formatar_codigo(codigo),
-                'descricao': descricao, 'porte': porte, 'uco': uco, 'auxiliares': auxiliares,
-                'porte_anestesico': anestesia, 'valor_referencia': None, 'pagina': None,
+                'descricao': catalogo['descricoes_tuss'].get(codigo),
+                'porte': porte, 'uco': uco, 'auxiliares': auxiliares,
+                'porte_anestesico': anestesia, 'valor_referencia': valor, 'pagina': pagina,
             }
             resultados.append(dict(procedimento, **valorar_procedimento(procedimento, referencia)))
         edicoes.append({
-            'ano': ano, 'fonte': 'Procedimentos fictícios para demonstração',
+            'ano': ano, 'fonte': edicao['fonte'],
             'total': len(resultados), 'documentos': documentos_da_edicao(ano),
         })
         salvar_json(pasta_dados / f'{ano}.json', {
