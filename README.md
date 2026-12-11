@@ -1,28 +1,40 @@
-<p align="center">
-  <a href="https://jotabezerra.github.io/PorteCerto/">
-    <img src="docs/logo-portecerto.webp" alt="Logo do PorteCerto" width="280">
-  </a>
-</p>
+<div align="center">
 
-<h1 align="center">PorteCerto</h1>
+<a href="https://jotabezerra.github.io/PorteCerto/">
+  <img src="./docs/logo-portecerto.webp" alt="Logo do PorteCerto" width="280">
+</a>
 
-<p align="center">Consulta de procedimentos, portes e valores de referência da CBHPM.</p>
+### Consulta de procedimentos e valores de referência da CBHPM
 
-<p align="center">
-  <strong>44.225 registros</strong> · <strong>10 edições</strong> · Python e SQLite
-</p>
+44.225 registros em 10 edições, com busca por código e consulta de portes e valores da equipe.
 
-<p align="center">
-  <a href="https://jotabezerra.github.io/PorteCerto/"><strong>Abrir o PorteCerto</strong></a>
-  · <a href="#rodar-no-computador">Rodar no computador</a>
-  · <a href="#fontes-das-edi%C3%A7%C3%B5es">Fontes das edições</a>
-</p>
+[![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![SQLite](https://img.shields.io/badge/SQLite-003B57?logo=sqlite&logoColor=white)](https://www.sqlite.org/)
+[![GitHub Pages](https://img.shields.io/badge/Deploy-GitHub%20Pages-222?logo=github&logoColor=white)](#publicação-no-github-pages)
+
+**[Funcionalidades](#funcionalidades)** ·
+**[Executar localmente](#executar-localmente)** ·
+**[Publicação](#publicação-no-github-pages)** ·
+**[Fontes](#fontes-das-edições)**
+
+**[Abrir o PorteCerto](https://jotabezerra.github.io/PorteCerto/)**
+
+**Desenvolvido por [João Pedro da Silva Bezerra](https://github.com/jotabezerra)**<br />
+[Portfólio](https://jotabezerra.com.br/) ·
+[GitHub](https://github.com/jotabezerra) ·
+[LinkedIn](https://www.linkedin.com/in/jo%C3%A3o-pedro-da-silva-bezerra-14562a376/)
+
+</div>
 
 ---
 
-## Como funciona
+## Sobre o projeto
 
 Criei o PorteCerto para facilitar uma consulta comum no faturamento médico. Você digita o código, escolhe a edição da CBHPM e confere na mesma tela o porte, a equipe e os valores de referência daquele procedimento.
+
+> A versão pública abre com o catálogo completo das dez edições. Use a versão local em Python e SQLite para importar suas próprias tabelas.
+
+## Funcionalidades
 
 | Aba | O que você encontra |
 | --- | --- |
@@ -38,7 +50,41 @@ Criei o PorteCerto para facilitar uma consulta comum no faturamento médico. Voc
 - **Auxiliares.** O cálculo usa o porte do cirurgião. Nas edições até 2016, aplica 30% para o primeiro e 20% para cada um dos demais até o quarto. A partir de 2018, aplica 60% para o primeiro, 40% para o segundo e 30% para o terceiro e o quarto. [Resolução CNHM nº 037/2018](https://amb.org.br/wp-content/uploads/2019/01/RN-CNHM-037_2018.pdf)
 - **Anestesiologista.** O valor de referência segue o porte equivalente ao código AN na edição selecionada. **AN0** indica ausência de participação, **Sem indicação** corresponde ao traço na tabela e **Não informado** indica campo ausente. [Instruções da CBHPM sobre anestesiologia](https://sbop.com.br/wp-content/uploads/CBHPM-2022_versao-agosto-2023.pdf#page=139)
 
-## Rodar no computador
+## Tecnologias
+
+| Camada | Tecnologias |
+| --- | --- |
+| Interface web | HTML, CSS e JavaScript |
+| Catálogo e cálculos | Python, SQLite e `Decimal` da biblioteca padrão |
+| Interface desktop | Tkinter |
+| Importação de PDFs | PyMuPDF |
+| Publicação | GitHub Actions e GitHub Pages |
+
+## Estrutura do repositório
+
+```text
+.
+├── .github/workflows/pages.yml  # Publicação no GitHub Pages
+├── docs/                       # Identidade visual do README
+├── web/                        # Interface web e seus arquivos estáticos
+├── app.py                      # Interface desktop
+├── servidor.py                 # Servidor e API local
+├── catalogo.py                  # Consultas e importação de CSV no SQLite
+├── portes.py                    # Cálculos de portes, equipe e UCO
+├── importar_pdf.py              # Importação das edições em PDF
+├── referencias_portes.json      # Valores e fontes por edição
+├── catalogo_pages.json.gz       # Dados para gerar o site público
+├── exportar_catalogo_pages.py   # Exportação do catálogo público
+└── gerar_pages.py               # Geração do site estático
+```
+
+## Executar localmente
+
+### Pré-requisitos
+
+Use Python 3.12, a versão usada no build do projeto. A versão web roda com a biblioteca padrão. O PyMuPDF é necessário para importar PDFs.
+
+### 1. Abra a prévia do catálogo público
 
 Você pode usar o catálogo público completo em uma prévia local, sem importar os PDFs. Na pasta do projeto, execute os comandos abaixo e abra [a prévia no navegador](http://localhost:8001).
 
@@ -47,9 +93,26 @@ python gerar_pages.py
 python -m http.server 8001 --directory dist
 ```
 
-Para importar e consultar suas próprias edições no SQLite, rode `python servidor.py` e abra [a versão local](http://127.0.0.1:8000). O banco `cbhpm.sqlite3` começa vazio em um clone novo. A interface de desktop abre com `python app.py`.
+### 2. Use o servidor local para importar edições
+
+Para importar e consultar suas próprias edições no SQLite, rode `python servidor.py` e abra [a versão local](http://127.0.0.1:8000). O banco `cbhpm.sqlite3` começa vazio em um clone novo. A interface de desktop abre com `python app.py`. Use `Ctrl+C` para encerrar o servidor.
 
 Na tela web, o botão no cabeçalho alterna entre claro e escuro. Na primeira visita, a página acompanha o tema do sistema e depois guarda sua preferência.
+
+## Publicação no GitHub Pages
+
+A cada envio para a branch `main`, o GitHub Actions executa `python gerar_pages.py` e publica a pasta `dist/`. O repositório inclui `catalogo_pages.json.gz` com os dados usados na geração do site. Os PDFs e o banco SQLite ficam na versão local. [Workflow de publicação](.github/workflows/pages.yml)
+
+Para atualizar o catálogo público a partir do banco local, rode `python exportar_catalogo_pages.py cbhpm.sqlite3 pda-049-tuss.zip`.
+
+## API local
+
+| Método | Endpoint | Descrição |
+| --- | --- | --- |
+| `GET` | `/api/edicoes` | Lista as edições importadas. |
+| `GET` | `/api/procedimentos?ano=2012&codigo=31002390` | Busca um código na edição. Sem o código, a consulta é paginada. |
+| `GET` | `/api/portes?ano=2012` | Retorna o referencial de portes, UCO e anestesia da edição. |
+| `POST` | `/api/importar` | Recebe o CSV enviado pela tela local. |
 
 ## Fontes das edições
 
@@ -68,8 +131,6 @@ Na tela web, o botão no cabeçalho alterna entre claro e escuro. Na primeira vi
 
 Na versão pública, códigos e valores vêm das edições acima. As descrições disponíveis vêm da Tabela 22 da TUSS e podem diferir da redação da edição. Quando o código não tem correspondência na TUSS, os demais dados continuam disponíveis. Quando há referência de página, a contagem começa na primeira página do arquivo. Na edição de 2010, **Valor da fonte da edição** mostra o total de honorários com filme da tabela valorada da Conab, quando disponível. [Dados Abertos da ANS](https://dadosabertos.ans.gov.br/FTP/PDA/terminologia_unificada_saude_suplementar_TUSS-049/)
 
-Os dados foram conferidos por amostragem. As duas edições de 2003 e a de 2026 aguardam arquivos completos. Resoluções e erratas avulsas ainda precisam ser incorporadas.
-
 ## Importar outra edição
 
 Na tela, clique em **Importar CSV**, escolha o arquivo e informe o ano. Use os cabeçalhos `codigo` e `descricao`. As colunas `porte`, `uco`, `auxiliares`, `porte_anestesico` e `valor_referencia` são opcionais. O importador aceita vírgula ou ponto e vírgula como separador. Para decimais com vírgula, prefira ponto e vírgula como separador. Cada edição aceita uma linha por código.
@@ -78,12 +139,6 @@ Para reconstruir o catálogo a partir de um dos PDFs exatos da lista em um banco
 
 Para reconstruir 2010 com a coluna anestésica, use `python importar_pdf.py 2010 "C:\caminho\conab-2010.pdf" --classificacao-2010 "C:\caminho\cbhpm-2010.pdf"`. Se a tabela da Conab já estiver no banco, omita o primeiro PDF para preencher a coluna anestésica pelo código do procedimento. [Livro da CBHPM 2010 usado no cruzamento](https://drive.google.com/file/d/13XDIeqn-umYgAqU1iGIAN2n8CYsAwHzy/view)
 
-## Publicação e dados
+## Limitações do catálogo
 
-O GitHub Actions executa `python gerar_pages.py` e publica a pasta `dist/` no GitHub Pages. O repositório inclui `catalogo_pages.json.gz` para a geração do site. Os PDFs e o banco SQLite ficam na versão local.
-
-Para atualizar o catálogo público a partir do banco local, rode `python exportar_catalogo_pages.py cbhpm.sqlite3 pda-049-tuss.zip`.
-
----
-
-Desenvolvido por **João Pedro da Silva Bezerra**. [Portfólio](https://jotabezerra.com.br/) · [GitHub](https://github.com/jotabezerra) · [LinkedIn](https://www.linkedin.com/in/jo%C3%A3o-pedro-da-silva-bezerra-14562a376)
+Os dados foram conferidos por amostragem. As duas edições de 2003 e a de 2026 aguardam arquivos completos. Resoluções e erratas avulsas ainda precisam ser incorporadas.
