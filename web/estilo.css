@@ -44,7 +44,23 @@ a { color: inherit; text-decoration: none; }
 h1, h2, h3, p, dl, dd { margin: 0; }
 p { line-height: 1.55; }
 .largura { width: min(1350px, calc(100% - 64px)); margin-inline: auto; }
-main { padding-bottom: 36px; }
+main { padding-bottom: 24px; }
+
+.assinatura {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  padding-block: 11px 24px;
+  border-top: 1px solid var(--linha);
+  color: var(--muted);
+  font-size: .78rem;
+}
+.assinatura strong { color: var(--texto-suave); font-weight: 650; }
+.assinatura nav { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.assinatura a { padding-block: 4px; text-decoration: underline; text-underline-offset: 3px; }
+.assinatura a:hover { color: var(--acento); }
 
 .topo { background: light-dark(#243d31, #263c30); color: #f7f4e9; border-bottom: 2px solid light-dark(#a86f50, #bf8766); }
 .barra { min-height: 58px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
