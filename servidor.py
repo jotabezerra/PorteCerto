@@ -17,13 +17,14 @@ ARQUIVOS = {
     '/': ('index.html', 'text/html'),
     '/estilo.css': ('estilo.css', 'text/css'),
     '/consulta.js': ('consulta.js', 'text/javascript'),
+    '/porte-certo.webp': ('porte-certo.webp', 'image/webp'),
 }
 
 
 class ServidorCBHPM(BaseHTTPRequestHandler):
     def enviar(self, codigo, conteudo, tipo):
         self.send_response(codigo)
-        self.send_header('Content-Type', f'{tipo}; charset=utf-8')
+        self.send_header('Content-Type', tipo if tipo.startswith('image/') else f'{tipo}; charset=utf-8')
         self.send_header('Content-Length', str(len(conteudo)))
         self.send_header('Cache-Control', 'no-store')
         self.end_headers()

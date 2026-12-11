@@ -71,9 +71,10 @@ main { padding-bottom: 24px; }
 .barra .tema-botao { width: 36px; padding-inline: 0; }
 .tema-botao[aria-pressed="false"] .icone-sol,
 .tema-botao[aria-pressed="true"] .icone-lua { display: none; }
-.marca { display: inline-flex; align-items: baseline; gap: .34em; font-size: 1rem; font-weight: 540; }
-.marca strong { color: #efd3b6; font-weight: 750; }
-.marca span { margin-left: 4px; font-size: .79rem; }
+.marca { display: inline-flex; align-items: center; gap: 12px; }
+.marca-logo { position: relative; display: block; width: clamp(136px, 30vw, 176px); aspect-ratio: 4.1; overflow: hidden; }
+.marca-logo img { position: absolute; top: 50%; left: 50%; width: 138%; height: auto; transform: translate(-50%, -50%); }
+.marca-descricao { font-size: .79rem; font-weight: 540; }
 .aviso-catalogo { display: none; }
 [data-modo="estatico"] .aviso-catalogo { display: block; margin-top: 16px; }
 [data-modo="estatico"] #abrir-importacao { display: none; }
@@ -233,6 +234,7 @@ dialog::backdrop { background: light-dark(#102c29a0, #040a07bd); }
 }
 @media (max-width: 540px) {
   .largura { width: calc(100% - 28px); }
+  .marca-descricao { display: none; }
   .barra .botao { min-height: 35px; padding-inline: 10px; font-size: .77rem; }
   .barra .tema-botao { width: 36px; padding-inline: 0; }
   .introducao { margin: 20px 0 12px; }
@@ -254,7 +256,6 @@ dialog::backdrop { background: light-dark(#102c29a0, #040a07bd); }
 
 @media (max-width: 365px) {
   .importacao-texto { display: none; }
-  .marca span { display: none; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
