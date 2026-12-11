@@ -1,28 +1,57 @@
-# PorteCerto
+<p align="center">
+  <a href="https://jotabezerra.github.io/PorteCerto/">
+    <img src="docs/logo-portecerto.webp" alt="Logo do PorteCerto" width="280">
+  </a>
+</p>
 
-O PorteCerto é um catálogo para consultar procedimentos da CBHPM e conferir os componentes do valor de referência por edição. A [versão no GitHub Pages](https://jotabezerra.github.io/PorteCerto/) reúne 44.225 registros de dez edições. As abas de valores e downloads mostram os referenciais e as fontes por edição.
+<h1 align="center">PorteCerto</h1>
 
-## Versão local
+<p align="center">Consulta de procedimentos, portes e valores de referência da CBHPM.</p>
 
-Aplicativo local em Python com SQLite. Abra o PowerShell nesta pasta, rode `python servidor.py` e acesse [a tela no navegador](http://127.0.0.1:8000). Selecione uma edição, digite um código como `3.10.02.39-0` ou `31002390` e pressione Enter. **Ver todos** lista os procedimentos da edição. Selecione uma linha para ler a descrição completa e consultar a fonte.
+<p align="center">
+  <strong>44.225 registros</strong> · <strong>10 edições</strong> · Python e SQLite
+</p>
 
-A interface de desktop também está disponível pelo comando `python app.py`.
+<p align="center">
+  <a href="https://jotabezerra.github.io/PorteCerto/"><strong>Abrir o PorteCerto</strong></a>
+  · <a href="#rodar-no-computador">Rodar no computador</a>
+  · <a href="#fontes-das-edi%C3%A7%C3%B5es">Fontes das edições</a>
+</p>
 
-Na tela web, o botão de tema no cabeçalho alterna entre claro e escuro. A preferência fica salva no navegador. Na primeira visita, o tema acompanha a configuração do sistema.
+---
 
-O aplicativo guarda as edições importadas no banco local `cbhpm.sqlite3`. Os detalhes mostram a página do PDF, contada desde a primeira página do arquivo. Em 2010, **Valor da fonte da edição** exibe o total de honorários com filme da tabela adotada pela Conab Matriz no Edital 001/2019, quando disponível.
+## Como funciona
 
-Na tela web, a aba **Valores dos portes** mostra os 42 valores e o preço unitário da UCO para a edição selecionada. Na aba **Consulta**, os detalhes mostram o valor do porte e, quando consta a quantidade de UCO, o custo operacional e a soma dos dois. Para 2022, o aplicativo usa a coluna Original do comunicado de outubro de 2022 a setembro de 2023. O valor do convênio depende das regras contratuais.
+Criei o PorteCerto para facilitar uma consulta comum no faturamento médico. Você digita o código, escolhe a edição da CBHPM e confere na mesma tela o porte, a equipe e os valores de referência daquele procedimento.
 
-**Downloads** abre a seção com os PDFs de procedimentos e de valores dos portes de cada edição. Os endereços e as vigências também constam em `referencias_portes.json`.
+| Aba | O que você encontra |
+| --- | --- |
+| **Consulta** | Busca por código ou lista completa da edição. Nos detalhes, veja o porte, a UCO, o custo operacional, a quantidade de auxiliares e o valor de cada um, além do porte e do valor de referência do anestesiologista, quando disponíveis. |
+| **Valores dos portes** | Os 42 subportes, o valor unitário da UCO e a equivalência e a valoração dos portes anestésicos de AN0 a AN8. |
+| **Downloads** | Links para os PDFs de procedimentos e para os comunicados de valores por edição. |
 
-Nos detalhes, o valor de cada auxiliar é calculado sobre o porte do cirurgião para o procedimento consultado. As edições até 2016 usam 30% para o primeiro auxiliar e 20% para cada um dos demais até o quarto. A partir da edição de 2018, a [Resolução CNHM nº 037/2018](https://amb.org.br/wp-content/uploads/2019/01/RN-CNHM-037_2018.pdf) estabelece 60% para o primeiro, 40% para o segundo e 30% para o terceiro e o quarto.
+**Uma consulta para testar.** Selecione **2012** e busque **`3.10.02.39-0`** ou **`31002390`**. A gastroplastia por videolaparoscopia aparece com dois auxiliares e porte anestésico **AN7**, com referência de **R$ 1.072,75** para o anestesiologista.
 
-Na lista de procedimentos, **Auxiliares** mostra a quantidade registrada e **Anestesiologista** mostra a participação e o porte AN quando constam na tabela. O porte 0 indica ausência de participação do anestesiologista. **Sem indicação** corresponde a um traço na tabela, e **Não informado** indica que o campo está ausente do catálogo. [Instruções da CBHPM sobre anestesiologia](https://sbop.com.br/wp-content/uploads/CBHPM-2022_versao-agosto-2023.pdf#page=139)
+### Como os valores são calculados
 
-A consulta também mostra o valor de referência do anestesiologista nas dez edições. O cálculo usa o porte equivalente ao código AN do procedimento. A aba **Valores dos portes** mostra essa equivalência e os valores de AN0 a AN8 para a edição selecionada. O subtotal **Porte + custo operacional** continua restrito a esses dois componentes.
+- **Porte e UCO.** O custo operacional é a quantidade de UCO multiplicada pelo valor unitário da edição. O subtotal **Porte + custo operacional** soma esses dois componentes. Em 2022, a aplicação usa a coluna **Original** do comunicado vigente de outubro de 2022 a setembro de 2023. O pagamento do convênio depende do contrato. [Referenciais por edição](referencias_portes.json)
+- **Auxiliares.** O cálculo usa o porte do cirurgião. Nas edições até 2016, aplica 30% para o primeiro e 20% para cada um dos demais até o quarto. A partir de 2018, aplica 60% para o primeiro, 40% para o segundo e 30% para o terceiro e o quarto. [Resolução CNHM nº 037/2018](https://amb.org.br/wp-content/uploads/2019/01/RN-CNHM-037_2018.pdf)
+- **Anestesiologista.** O valor de referência segue o porte equivalente ao código AN na edição selecionada. **AN0** indica ausência de participação, **Sem indicação** corresponde ao traço na tabela e **Não informado** indica campo ausente. [Instruções da CBHPM sobre anestesiologia](https://sbop.com.br/wp-content/uploads/CBHPM-2022_versao-agosto-2023.pdf#page=139)
 
-## Fontes das edições importadas
+## Rodar no computador
+
+Você pode usar o catálogo público completo em uma prévia local, sem importar os PDFs. Na pasta do projeto, execute os comandos abaixo e abra [a prévia no navegador](http://localhost:8001).
+
+```powershell
+python gerar_pages.py
+python -m http.server 8001 --directory dist
+```
+
+Para importar e consultar suas próprias edições no SQLite, rode `python servidor.py` e abra [a versão local](http://127.0.0.1:8000). O banco `cbhpm.sqlite3` começa vazio em um clone novo. A interface de desktop abre com `python app.py`.
+
+Na tela web, o botão no cabeçalho alterna entre claro e escuro. Na primeira visita, a página acompanha o tema do sistema e depois guarda sua preferência.
+
+## Fontes das edições
 
 | Edição | Fonte |
 | --- | --- |
@@ -37,7 +66,9 @@ A consulta também mostra o valor de referência do anestesiologista nas dez edi
 | 2020 | [MedGerency](https://medgerency.com.br/plataforma/downloads/tabelas/cbhpm_2020.pdf) |
 | 2022 | [Portal do Faturamento Hospitalar](https://drive.google.com/file/d/19W_1VAWkktj0Jqv9zcNiDUtxErTnpDYF/view?usp=sharing) |
 
-O catálogo inicial cobre dez edições. A 1ª e a 2ª edições de 2003 e a edição de 2026 aguardam arquivos completos para importação. Os dados seguem as cópias listadas, com conferência por amostragem. Resoluções e erratas publicadas separadamente ainda precisam ser incorporadas.
+Na versão pública, códigos e valores vêm das edições acima. As descrições disponíveis vêm da Tabela 22 da TUSS e podem diferir da redação da edição. Quando o código não tem correspondência na TUSS, os demais dados continuam disponíveis. Quando há referência de página, a contagem começa na primeira página do arquivo. Na edição de 2010, **Valor da fonte da edição** mostra o total de honorários com filme da tabela valorada da Conab, quando disponível. [Dados Abertos da ANS](https://dadosabertos.ans.gov.br/FTP/PDA/terminologia_unificada_saude_suplementar_TUSS-049/)
+
+Os dados foram conferidos por amostragem. As duas edições de 2003 e a de 2026 aguardam arquivos completos. Resoluções e erratas avulsas ainda precisam ser incorporadas.
 
 ## Importar outra edição
 
@@ -47,10 +78,12 @@ Para reconstruir o catálogo a partir de um dos PDFs exatos da lista em um banco
 
 Para reconstruir 2010 com a coluna anestésica, use `python importar_pdf.py 2010 "C:\caminho\conab-2010.pdf" --classificacao-2010 "C:\caminho\cbhpm-2010.pdf"`. Se a tabela da Conab já estiver no banco, omita o primeiro PDF para preencher a coluna anestésica pelo código do procedimento. [Livro da CBHPM 2010 usado no cruzamento](https://drive.google.com/file/d/13XDIeqn-umYgAqU1iGIAN2n8CYsAwHzy/view)
 
-## Versão estática
+## Publicação e dados
 
-Rode `python gerar_pages.py` para gerar o site em `dist/`. Para visualizar, rode `python -m http.server 8001 --directory dist` e abra [a prévia local](http://localhost:8001). O GitHub Actions publica essa pasta no GitHub Pages.
+O GitHub Actions executa `python gerar_pages.py` e publica a pasta `dist/` no GitHub Pages. O repositório inclui `catalogo_pages.json.gz` para a geração do site. Os PDFs e o banco SQLite ficam na versão local.
 
-Os dados numéricos vêm das edições da CBHPM listadas acima. O site usa o nome correspondente ao código na Tabela 22 da TUSS, que pode diferir do texto da edição. Quando não há correspondência, a consulta mostra o código e os dados da edição, além da página do PDF quando disponível. [Dados Abertos da ANS](https://dadosabertos.ans.gov.br/FTP/PDA/terminologia_unificada_saude_suplementar_TUSS-049/)
+Para atualizar o catálogo público a partir do banco local, rode `python exportar_catalogo_pages.py cbhpm.sqlite3 pda-049-tuss.zip`.
 
-Para atualizar o catálogo público a partir do banco local, rode `python exportar_catalogo_pages.py cbhpm.sqlite3 pda-049-tuss.zip`. O arquivo gerado `catalogo_pages.json.gz` é a entrada do build. Os PDFs e a base SQLite ficam na versão local.
+---
+
+Desenvolvido por **João Pedro da Silva Bezerra**. [Portfólio](https://jotabezerra.com.br/) · [GitHub](https://github.com/jotabezerra) · [LinkedIn](https://www.linkedin.com/in/jo%C3%A3o-pedro-da-silva-bezerra-14562a376)
