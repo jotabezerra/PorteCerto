@@ -71,10 +71,10 @@ main { padding-bottom: 24px; }
 .barra .tema-botao { width: 36px; padding-inline: 0; }
 .tema-botao[aria-pressed="false"] .icone-sol,
 .tema-botao[aria-pressed="true"] .icone-lua { display: none; }
-.marca { display: inline-flex; align-items: center; gap: 12px; }
-.marca-logo { position: relative; display: block; width: clamp(136px, 30vw, 176px); aspect-ratio: 4.1; overflow: hidden; }
+.marca { display: inline-flex; align-items: center; gap: 10px; }
+.marca-logo { position: relative; display: block; width: clamp(116px, 26vw, 148px); aspect-ratio: 4.1; overflow: hidden; }
 .marca-logo img { position: absolute; top: 50%; left: 50%; width: 138%; height: auto; transform: translate(-50%, -50%); }
-.marca-descricao { font-size: .79rem; font-weight: 540; }
+.marca-descricao { border-inline-start: 1px solid #f7f4e960; padding-inline-start: 10px; font-size: .79rem; font-weight: 540; }
 .aviso-catalogo { display: none; }
 [data-modo="estatico"] .aviso-catalogo { display: block; margin-top: 16px; }
 [data-modo="estatico"] #abrir-importacao { display: none; }
