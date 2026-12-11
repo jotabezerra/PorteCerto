@@ -23,7 +23,7 @@ def gerar():
     (saida / 'index.html').write_text(
         html.replace('<html lang="pt-BR">', '<html lang="pt-BR" data-modo="estatico">')
         .replace('src="consulta.js"', 'src="consulta.js?v=2"')
-        .replace('href="estilo.css"', 'href="estilo.css?v=3"'),
+        .replace('href="estilo.css"', 'href="estilo.css?v=4"'),
         encoding='utf-8',
     )
     for arquivo in ('estilo.css', 'consulta.js'):

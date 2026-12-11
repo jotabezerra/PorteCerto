@@ -69,9 +69,8 @@ main { padding-bottom: 24px; }
 .barra .botao:hover { background: #ffffff19; border-color: #f7f4e9a0; }
 .barra :focus-visible { outline-color: #f4d2b6; }
 .barra .tema-botao { width: 36px; padding-inline: 0; }
-.icone-tema { display: grid; place-items: center; width: 20px; height: 20px; font: 21px/1 'Segoe UI Symbol', sans-serif; }
-.icone-tema::before { content: '☾'; }
-.tema-botao[aria-pressed="true"] .icone-tema::before { content: '☼'; }
+.tema-botao[aria-pressed="false"] .icone-sol,
+.tema-botao[aria-pressed="true"] .icone-lua { display: none; }
 .marca { display: inline-flex; align-items: baseline; gap: .34em; font-size: 1rem; font-weight: 540; }
 .marca strong { color: #efd3b6; font-weight: 750; }
 .marca span { margin-left: 4px; font-size: .79rem; }
